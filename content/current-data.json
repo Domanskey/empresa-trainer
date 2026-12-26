@@ -1,0 +1,6 @@
+{"reverify":"2027-01-07","items":[
+{"name":"Unemployment rate (EPA)","value":"10.18%","period":"Q3 2026","source":"https://www.ine.es/dyngs/Prensa/EPA3T26.htm","checked":"2026-12-26"},
+{"name":"CPI inflation, year on year","value":"4.0% (core 2.6%)","period":"November 2026","source":"https://www.ine.es/dyngs/Prensa/IPC1126.pdf","checked":"2026-12-26"},
+{"name":"Real GDP growth","value":"2.7% year on year (0.7% quarter on quarter)","period":"Q3 2026","source":"https://www.ine.es/dyngs/Prensa/CNTR3T26.htm","checked":"2026-12-26"},
+{"name":"ECB deposit facility rate","value":"2.75%","period":"decided 17 December 2026","source":"https://www.ecb.europa.eu/","checked":"2026-12-26","note":"Taken from the study plan, where it was confirmed only in secondary sources."}
+]}
