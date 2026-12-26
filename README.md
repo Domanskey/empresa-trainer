@@ -15,7 +15,7 @@ Then open http://localhost:8000.
 ## Real past questions
 
 `private/past.json` holds the original past test questions. It is gitignored and never published.
-On the site open **Data → Import question pack** and choose that file. Do this once per device.
+On the site open **Backup → Import question pack** and choose that file. Do this once per device.
 
 ## Change content
 

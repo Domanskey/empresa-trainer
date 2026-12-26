@@ -12,15 +12,14 @@ export function openScore(item, ticks = {}) {
   return { got, total, mark: total ? got / total * 10 : 0 };
 }
 
-export function openItem(item, { onScore } = {}) {
-  const saved = load().open[item.id] || { answers: {}, ticks: {} };
+// exam: answers only, no model. saved/persist let the mock exam keep its own copy.
+export function openItem(item, { exam = false, saved = load().open[item.id] || { answers: {}, ticks: {} }, persist } = {}) {
   const scoreLine = h('p', { class: 'verdict', role: 'status' });
   const paint = () => {
     const s = openScore(item, saved.ticks);
     scoreLine.textContent = `Score: ${s.got} / ${s.total} points = ${s.mark.toFixed(1)}/10`;
-    onScore?.(s);
   };
-  const store = () => update(s => { s.open[item.id] = { ...saved, mark: openScore(item, saved.ticks).mark }; });
+  const store = () => persist ? persist(saved) : update(s => { s.open[item.id] = { ...saved, mark: openScore(item, saved.ticks).mark }; });
 
   const parts = item.parts.map((p, i) => {
     const area = h('textarea', { rows: 6, 'aria-label': `Your answer to part ${i + 1}`, placeholder: 'Write your answer here (draw graphs on paper)' });
@@ -30,7 +29,7 @@ export function openItem(item, { onScore } = {}) {
       ? h('div', { class: 'pair' }, GRAPHS[p.graph].draw({ ...defaults(p.graph), ...p.values }).svgs) : '';
     return h('section', { class: 'card' },
       h('h2', {}, `${i + 1}. ${p.q}`), area,
-      h('details', {}, h('summary', {}, 'Reveal model answer and checklist'),
+      exam ? '' : h('details', {}, h('summary', {}, 'Reveal model answer and checklist'),
         p.model.map(m => h('p', {}, m)), figure,
         h('h3', {}, 'Tick what your answer has'),
         p.checklist.map(([text, pts], j) => {
@@ -39,7 +38,7 @@ export function openItem(item, { onScore } = {}) {
         })));
   });
   paint();
-  return h('div', {}, h('p', {}, item.context), parts, scoreLine, h('p', { class: 'muted small' }, item.source));
+  return h('div', {}, h('p', {}, item.context), parts, exam ? '' : scoreLine, h('p', { class: 'muted small' }, item.source));
 }
 
 export default async function open(root, [id]) {

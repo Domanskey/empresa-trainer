@@ -49,3 +49,8 @@ test('progress export and import round-trips; bad files are rejected', () => {
   assert.equal(savePack([{ id: 'p1', question: 'q', options: ['a', 'b'], correct: 1 }]), 1);
   assert.equal(loadPack().length, 1);
 });
+
+test('countdown counts calendar days', async () => {
+  const { daysUntil, EXAM_2 } = await import('../js/util.js');
+  assert.equal(daysUntil(EXAM_2, Date.parse('2026-12-26T13:00:00+01:00')), 13);
+});

@@ -32,4 +32,8 @@ export const fmt = (n, d = 2) => Number.isFinite(n)
 
 export const pct = (n, d = 1) => fmt(n * 100, d) + '%';
 
-export const daysUntil = (iso, now = Date.now()) => Math.ceil((new Date(iso).getTime() - now) / DAY);
+// Calendar days, not 24-hour blocks: on 26 December the 8 January exam is 13 days away.
+export const daysUntil = (iso, now = Date.now()) => {
+  const midnight = t => new Date(t).setHours(0, 0, 0, 0);
+  return Math.round((midnight(iso) - midnight(now)) / DAY);
+};

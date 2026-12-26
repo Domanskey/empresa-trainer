@@ -8,7 +8,13 @@ const PAGES = {
   problems: ['Problems', () => import('./pages/problems.js')],
   graphs: ['Graphs', () => import('./pages/graphs.js')],
   open: ['Open', () => import('./pages/open.js')],
-  settings: ['Data', () => import('./pages/settings.js')],
+  mock: ['Mock', () => import('./pages/mock.js')],
+  notebook: ['Mistakes', () => import('./pages/notebook.js')],
+  cheatsheet: ['Cheat sheet', () => import('./pages/cheatsheet.js')],
+  glossary: ['Glossary', () => import('./pages/glossary.js')],
+  data: ['Current data', () => import('./pages/data.js')],
+  grades: ['Grades', () => import('./pages/grades.js')],
+  settings: ['Backup', () => import('./pages/settings.js')],
 };
 const HIDDEN = {
   topic: () => import('./pages/topic.js'),

@@ -53,7 +53,7 @@ function firmAt(p, title, notes) {
     g.point(q, atc, '', { color: 'c1', guides: false });
   }
   costCurves(g);
-  g.curve(() => p, { color: 'c4', label: 'P = MR', at: 10 });
+  g.curve(() => p, { color: 'c4', label: 'P = MR', at: 2.4 });
   g.point(shutdown.q, shutdown.p, 'shutdown', { guides: false, color: 'c3', dy: 16 }).point(breakeven.q, breakeven.p, 'break-even', { guides: false, color: 'c1', dy: 16 });
   if (q) g.point(q, p, '', { xl: 'q*' });
   if (notes) notes.push(`At P = ${n2(p)} the firm ${state(p)}${q ? `, producing q = ${n2(q)} where P = MC; profit = ${n2((p - COST.atc(q)) * q)}` : ''}.`);

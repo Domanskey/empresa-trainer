@@ -20,7 +20,7 @@ export default function settings(root) {
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   };
   root.replaceChildren(
-    h('h1', {}, 'Data'),
+    h('h1', {}, 'Backup and question pack'),
     msg,
     h('section', { class: 'card' },
       h('h2', {}, 'Progress'),

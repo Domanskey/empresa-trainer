@@ -1,1 +1,1 @@
-{"type":"module","private":true,"scripts":{"test":"node --test","build":"node tools/build-topics.mjs && node tools/build-bank.mjs && node tools/build-open.mjs && node tools/build-sw.mjs"}}
+{"type":"module","private":true,"scripts":{"test":"node --test","build":"node tools/build-topics.mjs && node tools/build-bank.mjs && node tools/build-open.mjs && node tools/glossary.mjs && node tools/build-sw.mjs"}}
