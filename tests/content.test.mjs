@@ -31,3 +31,12 @@ test('every topic has a theory card and practice questions', () => {
     assert.ok(questions.filter(q => q.topic === t.id).length >= 5, `${t.id} has too few questions`);
   }
 });
+
+test('open questions have model answers and scored checklists', () => {
+  const open = read('open');
+  assert.ok(open.length >= 10);
+  for (const o of open) {
+    assert.ok(o.context && o.parts.length && o.source && typeof o.verified === 'boolean', o.id);
+    for (const p of o.parts) assert.ok(p.model.length && p.checklist.length && p.checklist.every(([t, n]) => t && n > 0), o.id);
+  }
+});

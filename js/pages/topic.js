@@ -18,7 +18,7 @@ export default async function topic(root, [id]) {
       h('dl', {}, t.formulas.map(([a, b]) => [h('dt', {}, a), h('dd', {}, b)]))),
     figure,
     h('section', { class: 'card' }, h('h2', {}, 'Common mistakes'), h('ul', {}, t.mistakes.map(m => h('li', {}, m)))),
-    example || null,
+    example || '',
   );
   if (t.graph) {
     try {

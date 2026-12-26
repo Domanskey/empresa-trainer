@@ -4,7 +4,7 @@
   "parcial": 2,
   "name": "Production and costs",
   "es": "Producción y costes",
-  "graph": "costs",
+  "graph": "product",
   "links": [
    [
     "Cost table trainer",
@@ -13,6 +13,10 @@
    [
     "Production table trainer",
     "#/problem/production"
+   ],
+   [
+    "Product curves",
+    "#/graphs/explore/product"
    ]
   ],
   "idea": [

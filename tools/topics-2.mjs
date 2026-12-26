@@ -1,6 +1,6 @@
 export default [
-{ id:'production', parcial:2, name:'Production and costs', es:'Producción y costes', graph:'costs',
- links:[['Cost table trainer','#/problem/costs'],['Production table trainer','#/problem/production']],
+{ id:'production', parcial:2, name:'Production and costs', es:'Producción y costes', graph:'product',
+ links:[['Cost table trainer','#/problem/costs'],['Production table trainer','#/problem/production'],['Product curves','#/graphs/explore/product']],
  idea:['Short run: at least one factor is fixed (premises, machines) and you add a variable one (workers). Long run: every factor can change.',
   'Adding workers to a fixed plant eventually makes each extra worker add less: diminishing returns. That is why marginal cost eventually rises and the cost curves are U-shaped.'],
  formulas:[['Average product','AP = q / L'],['Marginal product','MP = Δq / ΔL'],

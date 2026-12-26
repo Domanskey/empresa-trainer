@@ -5,9 +5,15 @@ const PAGES = {
   home: ['Home', () => import('./pages/home.js')],
   topics: ['Topics', () => import('./pages/topics.js')],
   drill: ['Drill', () => import('./pages/drill.js')],
+  problems: ['Problems', () => import('./pages/problems.js')],
+  graphs: ['Graphs', () => import('./pages/graphs.js')],
+  open: ['Open', () => import('./pages/open.js')],
   settings: ['Data', () => import('./pages/settings.js')],
 };
-const HIDDEN = { topic: () => import('./pages/topic.js') };
+const HIDDEN = {
+  topic: () => import('./pages/topic.js'),
+  problem: () => import('./pages/problem.js'),
+};
 
 const main = document.getElementById('main');
 const nav = document.getElementById('nav');

@@ -87,13 +87,13 @@ export function quizSession(root, questions, { title = 'Practice', onExit } = {}
       note.value = load().cards[q.id]?.note || '';
       note.addEventListener('input', () => update(s => { s.cards[q.id].note = note.value; }));
       const st = confidenceStats(load().log).guess;
-      feedback.append(
+      feedback.append(...[
         h('p', { class: 'verdict ' + (correct ? 'good' : 'bad') }, correct ? 'Correct' : (conf === 'sure' ? 'Wrong — and you were sure. It will come back first.' : 'Wrong')),
         conf === 'guess' && st.n >= 5 ? h('p', { class: 'muted' }, `When you mark “guess” you are right ${Math.round(st.accuracy * 100)}% of the time (${st.n} guesses). Above 25% means guessing pays.`) : null,
         h('p', {}, h('a', { href: `#/topic/${q.topic}` }, 'Theory card →'), ' ', h('span', { class: 'muted small' }, q.source || '')),
         note,
         h('button', { type: 'button', class: 'btn primary', onclick: next }, i + 1 < questions.length ? 'Next question' : 'See result'),
-      );
+      ].filter(Boolean));
     }
 
     const next = () => { i++; show(); window.scrollTo(0, 0); };
