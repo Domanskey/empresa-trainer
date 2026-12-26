@@ -315,19 +315,22 @@ function elast(rnd) {
   const p1 = p0 * (1 + dp), q1 = q0 * (1 + e * dp);
   const value = elasticity(p0, q0, p1, q1);
   const type = Math.abs(value) > 1 ? 'Elastic' : 'Inelastic';
+  const arc = -((q1 - q0) / (q0 + q1)) / ((p1 - p0) / (p0 + p1));
   const tr0 = p0 * q0, tr1 = p1 * q1;
   return {
     prompt: [`When the price goes from ${fmt(p0)} to ${fmt(p1)}, the quantity demanded goes from ${fmt(q0)} to ${fmt(q1)}. Use the starting values as the base.`],
     tables: [],
     fields: [
-      F('e', 'Price elasticity of demand (with its sign)', value, 0.02),
+      F('e', 'Price elasticity of demand, Ep = −%ΔQ / %ΔP (starting values as base)', -value, 0.02, { abs: true }),
+      F('arc', 'Average elasticity (average of both points as base)', arc, 0.02, { abs: true }),
       F('type', 'Demand is', type, 0, { choices: ['Elastic', 'Inelastic'] }),
       F('tr0', 'Total revenue before', tr0, 1), F('tr1', 'Total revenue after', tr1, 1),
       F('dir', 'After this change revenue', tr1 > tr0 ? 'Rises' : 'Falls', 0, { choices: ['Rises', 'Falls'] }),
     ],
     hints: ['Elasticity = % change in quantity / % change in price.', 'If |e| > 1 price and revenue move in opposite directions; if |e| < 1 they move together.'],
     solution: [
-      `%ΔQ = ${pc(q1 / q0 - 1)}, %ΔP = ${pc(dp)}, elasticity = ${fmt(value)}.`,
+      `%ΔQ = ${pc(q1 / q0 - 1)}, %ΔP = ${pc(dp)}, Ep = ${fmt(-value)}.`,
+      `Average version: (ΔQ / (Q1 + Q2)) / (ΔP / (P1 + P2)) = ${fmt(arc)}.`,
       `|e| ${Math.abs(value) > 1 ? '> 1: elastic' : '< 1: inelastic'}.`,
       `Revenue goes from ${money(tr0)} to ${money(tr1)}.`,
     ],
@@ -362,6 +365,7 @@ export function parseNumber(text) {
 export function checkInput(input, value) {
   if (input.choices) return value === input.answer;
   // "1,083" may be a thousands separator or a decimal comma: accept whichever fits.
+  if (input.abs) value = String(value).trim().replace(/^[-−]/, '');
   const readings = [parseNumber(value), parseNumber(String(value).replace(/^([^,.]*),([^,.]*)$/, '$1.$2'))];
   return readings.some(n => Number.isFinite(n) && Math.abs(n - input.answer) <= input.tol + 1e-9);
 }
